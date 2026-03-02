@@ -1,0 +1,209 @@
+/* style.css */
+:root {
+    --bg-color: #0a0a0a;
+    --panel-bg: #111;
+    --primary-color: #00ff41; /* 終端機綠 */
+    --secondary-color: #008f11;
+    --text-color: #e0e0e0;
+    --border-color: #333;
+    --alert-color: #ff3333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #000;
+    color: var(--text-color);
+    font-family: 'Fira Code', 'Noto Sans TC', monospace; /* 等寬字體是嚴肅感的關鍵 */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.terminal-container {
+    width: 90%;
+    max-width: 700px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+/* 頂部狀態列 */
+.terminal-header {
+    background: #1a1a1a;
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    margin-right: 10px;
+    box-shadow: 0 0 5px var(--primary-color);
+}
+
+.header-time {
+    margin-left: auto;
+    color: #888;
+}
+
+/* 主內容佈局 */
+.terminal-body {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* 左邊文字，右邊數據 */
+    padding: 20px;
+    gap: 20px;
+    min-height: 250px;
+}
+
+/* 文字顯示區 */
+.prompt {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+    min-height: 2.4rem;
+}
+
+/* 游標閃爍效果 */
+h1::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+}
+
+.system-msg {
+    font-size: 0.9rem;
+    color: #aaa;
+    border-left: 2px solid var(--secondary-color);
+    padding-left: 10px;
+    line-height: 1.5;
+}
+
+/* 數據儀表板 */
+.stats-panel {
+    border-left: 1px solid var(--border-color);
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.stat-item label {
+    display: block;
+    font-size: 0.7rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #333;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--primary-color);
+    width: 0%;
+    transition: width 0.2s;
+}
+
+#ping-val {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+/* 控制區 */
+.terminal-controls {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 15px;
+    background: #0f0f0f;
+}
+
+select {
+    background: #000;
+    color: var(--text-color);
+    border: 1px solid #444;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    flex-grow: 1;
+}
+
+.cmd-btn {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 20px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cmd-btn:hover {
+    background: var(--primary-color);
+    color: black;
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+/* CRT 掃描線特效 */
+.scanlines {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.2) 50%,
+        rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
+    pointer-events: none; /* 讓滑鼠穿透 */
+    opacity: 0.6;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* 手機版適配 */
+@media (max-width: 600px) {
+    .terminal-body {
+        grid-template-columns: 1fr;
+    }
+    .stats-panel {
+        border-left: none;
+        border-top: 1px dashed #333;
+        padding-left: 0;
+        padding-top: 20px;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .stat-item { flex: 1; }
+}

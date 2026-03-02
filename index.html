@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Status: Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <span class="status-dot"></span>
+            <span id="system-status">SYSTEM_READY</span>
+            <span class="header-time" id="clock">00:00:00</span>
+        </div>
+
+        <div class="terminal-body">
+            <div class="main-display">
+                <p class="prompt">> root@server:~$ execute_greeting</p>
+                <h1 id="greeting-text"></h1>
+                <p id="sub-text" class="system-msg"></p>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <label>CPU LOAD</label>
+                    <div class="bar-bg"><div class="bar-fill" id="cpu-bar"></div></div>
+                    <span id="cpu-val">0%</span>
+                </div>
+                <div class="stat-item">
+                    <label>MEMORY</label>
+                    <div class="bar-bg"><div class="bar-fill" id="mem-bar"></div></div>
+                    <span id="mem-val">0MB</span>
+                </div>
+                <div class="stat-item">
+                    <label>LATENCY</label>
+                    <span id="ping-val" class="highlight">12ms</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal-controls">
+            <select id="lang-selector">
+                <option value="en">PROTOCOL: ENGLISH</option>
+                <option value="zh-TW" selected>協議: 繁體中文</option>
+                <option value="de">PROTOKOLL: DEUTSCH</option>
+                <option value="jp">プロトコル: 日本語</option>
+            </select>
+
+            <button id="exec-btn" class="cmd-btn">
+                [ EXECUTE_SPEECH ]
+            </button>
+        </div>
+        
+        <div class="scanlines"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
